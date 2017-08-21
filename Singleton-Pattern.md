@@ -177,8 +177,8 @@ If.. public 클래스로 선언하지 않은 클래스는 ?
 - 이와 같은 접근법 사용시, 클래스가 로딩될 때 JVM에서 싱글톤클래스의 유일한 인스턴스를 생성하고, 이 생성 시점 전에는 어떤 스레드도 static 변수에 접근할 수 없다.
 
 - 3. **DCL(Double-Checking Locking)**을 써서 getInstance()에서 동기화되는 부분을 줄인다.
--- 일단 인스턴스가 생성되어 있는지 확인하고, 생성되어있지 않을때만 동기화를 할 수 있다.
--- 즉, 처음에만 동기화를 하고, 나중에는 동기화를 하지 않아도 된다.
+- 일단 인스턴스가 생성되어 있는지 확인하고, 생성되어있지 않을때만 동기화를 할 수 있다.
+- 즉, 처음에만 동기화를 하고, 나중에는 동기화를 하지 않아도 된다.
 
 	public class SingletonChocolateBoiler {
 		private volatile static SingletonChocolateBoiler uniqueInstance  ;
