@@ -128,3 +128,24 @@ If.. public 클래스로 선언하지 않은 클래스는 ?
 			return boiled;
 		}
 	}
+
+**But, 고전적인 싱글턴 패턴 코드는 Multi Thread에서 문제를 야기할 수 있다.**
+
+	1번 Thread                         			2번 Thread                 		  uniqueInstance값
+	public static SingletonChocolateBoiler 											null
+	   getInstance(){
+	
+		                                  public static SingletonChocolateBoiler 	null
+		                                       getInstance(){
+	if(uniqueInstance==null){	                               
+										  if(uniqueInstance==null){	                null
+											  
+	uniqueInstance = 																Object1
+		new SingletonChocolateBoiler();			 
+	return uniqueInstance;															Object1
+	
+										   uniqueInstance =							Object2
+												new SingletonChocolateBoiler();
+										   return uniqueInstance;					Object2
+
+
