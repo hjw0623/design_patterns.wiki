@@ -149,3 +149,49 @@ If.. public 클래스로 선언하지 않은 클래스는 ?
 						return uniqueInstance;			Object2
 
 
+
+
+#해결방법
+
+- getInstance()를 동기화시킨다 (using **synchronized**)
+- 한 스레드가 메소드 사용을 끝내기 전까지 다른 스레드가 기다리기때문에 두 스레드가 동시에 메소드를 실행시키는 일이 발생하지 않음
+- 첫 과정만 동기화가 필요하고, 이후에는 이 메소드를 동기화 상태로 유지할 필요하지는 않는다. 
+- 동기화로 인해 오버헤드 증가
+
+	public static synchronized SingletonChocolateBoiler getInstance(){
+		if(uniqueInstance==null){
+			uniqueInstance = new SingletonChocolateBoiler();
+		}
+		return uniqueInstance;
+	}
+
+#더 효율적인 방법
+
+- 1. getInstance()속도가 중요하지 않으면 그냥 둔다.
+
+- 2. 해당 메소드가 병목을 발생시킨다면 필요할 때 인스턴스를 생성하지말고, 처음부터 인스턴스를 생성한다.
+       	private static SingletonChocolateBoiler uniqueInstance  = new SingletonChocolateBoiler();
+	public static synchronized SingletonChocolateBoiler getInstance(){
+		return uniqueInstance;
+	}
+- 이와 같은 접근법 사용시, 클래스가 로딩될 때 JVM에서 싱글톤클래스의 유일한 인스턴스를 생성하고, 이 생성 시점 전에는 어떤 스레드도 static 변수에 접근할 수 없다.
+
+- 3. **DCL(Double-Checking Locking)**을 써서 getInstance()에서 동기화되는 부분을 줄인다.
+-- 일단 인스턴스가 생성되어 있는지 확인하고, 생성되어있지 않을때만 동기화를 할 수 있다.
+-- 즉, 처음에만 동기화를 하고, 나중에는 동기화를 하지 않아도 된다.
+
+    public class SingletonChocolateBoiler {
+	private volatile static SingletonChocolateBoiler uniqueInstance  ;
+	private SingletonChocolateBoiler(){}
+	public static synchronized SingletonChocolateBoiler getInstance(){
+		if(uniqueInstance==null){
+			synchronized(SingletonChocolateBoiler.class){
+				if(uniqueInstance ==null) {
+					uniqueInstance = new SingletonChocolateBoiler();
+				}
+			}
+		}
+		return uniqueInstance;
+	}
+     ...
+    }
