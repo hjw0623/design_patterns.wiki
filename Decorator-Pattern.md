@@ -89,15 +89,15 @@ ex ) 특정 음료 start -> 첨가물로 음료를 “장식"
 ###Step 1
 - 우선 Beverage 추상클래스를 만들고, description 인스턴스 변수를 생성합니다. 
 - cost()메소드는 서브클래스에서 구현하도록 추상메소드로 선언해줍니다.
-	package design.lecture.lec3.component;
+	  package design.lecture.lec3.component;
 	
-	public abstract class Beverage {
-		String description ="제목 없음";
+	  public abstract class Beverage {
+		  String description ="제목 없음";
 	
-		public String getDescription() {
-			return description;
-		}
-		public abstract double cost();
-	}
+	  	  public String getDescription() {
+			  return description;
+		  }
+		  public abstract double cost();
+	  }
 
 ###Step 2
