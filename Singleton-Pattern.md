@@ -23,7 +23,7 @@ public 클래스로 선언하지 않은 클래스는 같은 패키지 안에 있
      
         private Singleton( ){ }
         public static Singleton getInstance( ){ 
-                **if(uniqueInstance==null)**{
+               ** if(uniqueInstance==null)**{
                         uniqueInstance = new Singleton( );
                 }
                 return uniqueInstance;
