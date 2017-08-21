@@ -87,8 +87,10 @@ ex ) 특정 음료 start -> 첨가물로 음료를 “장식"
 
 #사용예제
 ###Step 1
+
 - 우선 Beverage 추상클래스를 만들고, description 인스턴스 변수를 생성합니다. 
 - cost()메소드는 서브클래스에서 구현하도록 추상메소드로 선언해줍니다.
+
 	  package design.lecture.lec3.component;
 	
 	  public abstract class Beverage {
@@ -101,3 +103,201 @@ ex ) 특정 음료 start -> 첨가물로 음료를 “장식"
 	  }
 
 ###Step 2
+
+- 첨가물을 나타내는 추상 클래스 (Decorator class)를 구현합니다.
+- component인 Beverage객체가 들어갈 수 있어야 하므로 Beverage객체를 extends 
+- 모든 첨가물 데코레이터에서 getDescription()메소드를 새로 구현하도록 할 계획. 
+  (데코레이터 추가시마다 기존 ConcreteComponent에 열거하도록 하기 위해)
+
+		package design.lecture.lec3.decorator;
+		
+		import design.lecture.lec3.component.Beverage;
+		
+		public abstract class CondimentDecorator extends Beverage {
+			public abstract String getDescription();
+		
+		}
+
+
+
+###Step 3
+
+- Beverage Component를 상속받는 서브클래스 (ConcreteComponent)인  Espresso, HouseBlend, Decaf, DarkRoast를 정의합니다.
+
+**Espresso**
+
+		package design.lecture.lec3.component;
+		
+		public class Espresso extends Beverage {
+			public Espresso(){
+				description ="espresso";
+			}
+		
+			@Override
+			public double cost() {
+				return 1.99;
+			}
+		}
+
+
+**House Blend**
+
+		package design.lecture.lec3.component;
+		
+		public class HouseBlend extends Beverage{
+			public HouseBlend(){
+				description = "house blend coffee";
+			}
+			@Override
+			public double cost() {
+				return 0.89;
+			}
+		}
+
+**Decaf**
+
+		package design.lecture.lec3.component;
+		
+		public class Decaf extends Beverage {
+			public Decaf() {
+				description="decaf coffee";
+			}
+			@Override
+			public double cost() {
+		
+				return 0.9;
+			}
+		}
+
+**DarkRoast**
+
+		package design.lecture.lec3.component;
+		
+		public class DarkRoast extends Beverage {
+			public DarkRoast(){
+				description = "Dark Roast coffee";
+			}
+			@Override
+			public double cost() {
+		
+				return 1.0;
+			}
+		
+		}
+
+
+###Step 4
+- Component(Beverage)와 Component 구성요소 (HouseBlend 등), 데코레이터(CondimentDecorator)까지 만들었으므로, 
+ 이제 ConcreteDecorator 들을 만들어봅니다.
+- Mocha, Soy, Whip을 만들도록 합니다.
+
+**Mocha**
+
+		package design.lecture.lec3.decorator;
+		
+		import design.lecture.lec3.component.Beverage;
+		
+		public class Mocha extends CondimentDecorator {
+			Beverage beverage; //Beverage에 대한 레퍼런스. 감싸는 component를 저장하기 위한 인스턴스.
+			public Mocha (Beverage beverage){	//component 설정을 위한 생성자. 
+				this.beverage = beverage;
+			}
+			@Override
+			public String getDescription() {
+				return beverage.getDescription()+", mocha";
+			}
+		
+			@Override
+			public double cost() {
+				return 0.20+beverage.cost();
+			}
+		
+		}
+
+**Soy**
+
+		package design.lecture.lec3.decorator;
+		
+		import design.lecture.lec3.component.Beverage;
+		
+		public class Soy extends CondimentDecorator {
+			Beverage beverage; //Beverage에 대한 레퍼런스. 감싸는 component를 저장하기 위한 인스턴스.
+			public Soy (Beverage beverage){	//component 설정을 위한 생성자. 
+				this.beverage = beverage;
+			}
+			@Override
+			public String getDescription() {
+				return beverage.getDescription()+", soy";
+			}
+		
+			@Override
+			public double cost() {
+				return .17+beverage.cost();
+			}
+		}
+
+**Whip**
+
+		package design.lecture.lec3.decorator;
+		
+		import design.lecture.lec3.component.Beverage;
+		
+		public class Whip extends CondimentDecorator {
+			Beverage beverage; //Beverage에 대한 레퍼런스. 감싸는 component를 저장하기 위한 인스턴스.
+			public Whip (Beverage beverage){	//component 설정을 위한 생성자. 
+				this.beverage = beverage;
+			}
+			@Override
+			public String getDescription() {
+				return beverage.getDescription()+", whip";
+			}
+		
+			@Override
+			public double cost() {
+				return 0.10+beverage.cost();
+			}
+		}
+
+
+**주문 확인을 위한 테스트 코드**
+
+		package design.lecture.lec3.main;
+		
+		import design.lecture.lec3.component.Beverage;
+		import design.lecture.lec3.component.DarkRoast;
+		import design.lecture.lec3.component.Espresso;
+		import design.lecture.lec3.component.HouseBlend;
+		import design.lecture.lec3.decorator.Mocha;
+		import design.lecture.lec3.decorator.Soy;
+		import design.lecture.lec3.decorator.Whip;
+		
+		public class StarBuzzCoffee {
+		
+			public static void main(String[] args) {
+		
+				Beverage beverage = new Espresso();
+				System.out.println(beverage.getDescription()+" $" +beverage.cost());
+				
+				Beverage beverage2 = new DarkRoast();
+				beverage2 = new Mocha(beverage2);
+				beverage2 = new Mocha(beverage2);
+				beverage2 = new Whip(beverage2);
+				System.out.println(beverage2.getDescription()+" $"+beverage2.cost());
+				
+				Beverage beverage3 = new HouseBlend();
+				beverage3 = new Soy(beverage3);
+				beverage3 = new Mocha(beverage3);
+				beverage3 = new Whip(beverage3);
+				System.out.println(beverage3.getDescription() +" $"+beverage3.cost());
+						
+			}
+		}
+
+**결과**
+
+		espresso $1.99
+
+		Dark Roast coffee, mocha, mocha, whip $1.5
+
+		house blend coffee, soy, mocha, whip $1.36
+
