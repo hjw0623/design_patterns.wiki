@@ -1,5 +1,6 @@
 # 정의
 - 특정 클래스에 대해 인스턴스가 하나뿐인 특별한 객체를 만들 수 있게 해 주는 패턴. **프로그램 수행 결과의 일관성을 유지하기 위함**.
+- 특정 클래스의 인스턴스가 하나만 생성되고, 어디서든지 그 인스턴스에 접근할 수 있도록 하기 위한 패턴.
 
 ### 사용 예
 
@@ -33,3 +34,50 @@ If.. public 클래스로 선언하지 않은 클래스는 ?
           }
           //etc method
       }
+
+###초콜릿 공장 예시
+
+	package design.lecture.lec5.chocolateFactory;
+	
+	public class ChocolateBoiler {
+		private boolean empty;
+		private boolean boiled;
+		
+		public ChocolateBoiler() {
+			this.empty= true;
+			this.boiled=false;
+		}
+		//보일러가 비어있을때만 재료를 넣음. 
+		//원료 가득 채우면 false로 플래그 변
+		public void fill() {
+			if(isEmpty()){
+				this.empty = false;
+				this.boiled = false;
+			}
+		}
+		//보일러가 가득 차있고, 다 끓여진 상태에서만 다음단계로 넘어간다.
+		//보일러 비우면 다시 플래그 true로 변경 
+		public void drain() {
+			if(!isEmpty() && isBoiled()) {
+				empty = true;
+			}
+		}
+		//보일러가 가득 차있고,아직 끓지 않은 상태에서만 초콜릿과 우유 혼합재료를 끓임
+		//재료 다 끓으면 플래그를 true로 변경. 
+		public void boil() {
+			if(!isEmpty() && !isBoiled()) {
+				boiled = true;
+			}
+		}
+		
+		public boolean isEmpty() {
+			return empty;
+		}
+		
+		public boolean isBoiled() {
+			return boiled;
+		}
+	}
+
+**두 개 이상의 ChocolateBoiler 인스턴스가 따로 돌아가게 되면 예기치 못한 문제가 발생할 수 있다.
+**따라서 다음과 같이 싱글턴 패턴으로 변경한다.
