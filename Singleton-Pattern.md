@@ -79,5 +79,52 @@ If.. public 클래스로 선언하지 않은 클래스는 ?
 		}
 	}
 
-**두 개 이상의 ChocolateBoiler 인스턴스가 따로 돌아가게 되면 예기치 못한 문제가 발생할 수 있다.
-**따라서 다음과 같이 싱글턴 패턴으로 변경한다.
+**두 개 이상의 ChocolateBoiler 인스턴스가 따로 돌아가게 되면 예기치 못한 문제가 발생할 수 있다.**
+**따라서 다음과 같이 싱글턴 패턴으로 변경한다.**
+
+	package design.lecture.lec5.chocolateFactory;
+	
+	public class SingletonChocolateBoiler {
+		private boolean empty;
+		private boolean boiled;
+		private static SingletonChocolateBoiler uniqueInstance;
+		
+		private SingletonChocolateBoiler(){
+			this.empty = true;
+			this.boiled = false;
+		}
+		
+		public static SingletonChocolateBoiler getInstance(){
+			if(uniqueInstance==null){
+				uniqueInstance = new SingletonChocolateBoiler();
+			}
+			return uniqueInstance;
+		}
+		
+		public void fill() {
+			if(isEmpty()){
+				this.empty = false;
+				this.boiled = false;
+			}
+		}
+	
+		public void drain() {
+			if(!isEmpty() && isBoiled()) {
+				empty = true;
+			}
+		}
+		
+		public void boil() {
+			if(!isEmpty() && !isBoiled()) {
+				boiled = true;
+			}
+		}
+		
+		public boolean isEmpty() {
+			return empty;
+		}
+		
+		public boolean isBoiled() {
+			return boiled;
+		}
+	}
