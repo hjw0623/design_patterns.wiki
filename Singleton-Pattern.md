@@ -180,18 +180,18 @@ If.. public 클래스로 선언하지 않은 클래스는 ?
 -- 일단 인스턴스가 생성되어 있는지 확인하고, 생성되어있지 않을때만 동기화를 할 수 있다.
 -- 즉, 처음에만 동기화를 하고, 나중에는 동기화를 하지 않아도 된다.
 
-        public class SingletonChocolateBoiler {
-	    private volatile static SingletonChocolateBoiler uniqueInstance  ;
-	    private SingletonChocolateBoiler(){}
-	    public static synchronized SingletonChocolateBoiler getInstance(){
-	    	    if(uniqueInstance==null){
-			    synchronized(SingletonChocolateBoiler.class){
-				    if(uniqueInstance ==null) {
-				 	    uniqueInstance = new SingletonChocolateBoiler();
-				    }
-			    }
-		    }
-		    return uniqueInstance;
-	    }
-         ...
-        }
+	public class SingletonChocolateBoiler {
+		private volatile static SingletonChocolateBoiler uniqueInstance  ;
+		private SingletonChocolateBoiler(){}
+		public static synchronized SingletonChocolateBoiler getInstance(){
+		     if(uniqueInstance==null){
+		     synchronized(SingletonChocolateBoiler.class){
+		    	 if(uniqueInstance ==null) {
+			 	     uniqueInstance = new SingletonChocolateBoiler();
+				     }
+			     }
+		     }
+		     return uniqueInstance;
+		}
+	  //...
+	}
