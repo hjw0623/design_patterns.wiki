@@ -20,16 +20,16 @@ If.. public 클래스로 선언하지 않은 클래스는 ?
 # 고전적인 싱글턴 패턴 구현법
 - 생성자를 **private**으로 선언!
 
-    public class Singleton {
-        private static singleton uniqueInstance;
-        //etc instance
+      public class Singleton {
+          private static singleton uniqueInstance;
+          //etc instance
      
-        private Singleton( ){ }
-        public static Singleton getInstance( ){ 
-               **if(uniqueInstance==null)**{
-                        uniqueInstance = new Singleton( );
-                }
-                return uniqueInstance;
-        }
-        //etc method
-    }
+          private Singleton( ){ }
+          public static Singleton getInstance( ){ 
+                  if(uniqueInstance==null) {
+                          uniqueInstance = new Singleton( );
+                  }
+                  return uniqueInstance;
+          }
+          //etc method
+      }
