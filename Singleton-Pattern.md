@@ -100,7 +100,7 @@ If.. public 클래스로 선언하지 않은 클래스는 ?
 			}
 			return uniqueInstance;
 		}
-		
+		//이하 동일 
 		public void fill() {
 			if(isEmpty()){
 				this.empty = false;
