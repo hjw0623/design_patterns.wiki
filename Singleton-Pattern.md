@@ -145,7 +145,7 @@ If.. public 클래스로 선언하지 않은 클래스는 ?
 	return uniqueInstance;								Object1
 	
 						uniqueInstance =		        Object2													
-                                                        new SingletonChocolateBoiler();
+                                                   new SingletonChocolateBoiler();
 						return uniqueInstance;			Object2
 
 
